@@ -21,7 +21,10 @@ Database: create a free Supabase project, open **SQL Editor**, and run [`supabas
 ```bash
 npm test                                              # automated tests (no database needed)
 node scripts/smoke-test.mjs <base-url> <api-key>      # checks a running/live API end to end
+node scripts/seed-demo-leads.mjs <base-url> <api-key> # adds 11 realistic example leads
 ```
+
+**Postman:** import [`postman/leads-api.postman_collection.json`](postman/leads-api.postman_collection.json), then set the `apiKey` collection variable. It has every endpoint, plus the failure cases (401, 400, 404, 409), each with tests, so **Run collection** checks the live API in one click.
 
 79 tests, no database needed: the route handlers are exercised end to end with real `Request` objects against an in-memory repository that copies the database's uniqueness rule. They cover auth (missing, wrong or rotated keys, and failing closed), messy-input normalisation, validation errors, duplicate merging (including two submissions racing), every status-transition rule, concurrent status edits, 404s, and walking the full list with cursors.
 
