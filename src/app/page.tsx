@@ -1,69 +1,41 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+const endpoints = [
+  ["POST", "/api/leads", "Create a lead (merges into an existing open lead for the same phone)"],
+  ["GET", "/api/leads", "List leads: ?status=&source=&limit=&cursor="],
+  ["GET", "/api/leads/:id", "Get one lead with its notes timeline"],
+  ["PATCH", "/api/leads/:id", "Change status and/or add a note"],
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main>
+      <h1>Leads API</h1>
+      <p>
+        One place for every real estate lead: website forms, Instagram, Facebook ads, phone calls and referrals.
+        Every request needs an API key in the <code>x-api-key</code> header.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Path</th>
+            <th>What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          {endpoints.map(([method, path, description]) => (
+            <tr key={method + path}>
+              <td><code>{method}</code></td>
+              <td><code>{path}</code></td>
+              <td>{description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Example</h2>
+      <pre>{`curl -X POST $BASE_URL/api/leads \
+  -H "x-api-key: $API_KEY" -H "Content-Type: application/json" \
+  -d '{"name":"Priya Sharma","phone":"(416) 555-0123","source":"instagram"}'`}</pre>
+      <p>See the README in the GitHub repository for full documentation.</p>
+    </main>
   );
 }
