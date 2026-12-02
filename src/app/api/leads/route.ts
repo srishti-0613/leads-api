@@ -2,8 +2,6 @@ import { handler, json, readJsonObject } from '@/lib/http';
 import { getLeadService } from '@/lib/leads';
 import { createLeadSchema, listLeadsQuerySchema, parseOrThrow } from '@/lib/validation';
 
-export const dynamic = 'force-dynamic';
-
 /** POST /api/leads: create a lead (201), or merge into an existing open lead (200). */
 export const POST = handler(async (request) => {
   const body = await readJsonObject(request);

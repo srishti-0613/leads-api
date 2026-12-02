@@ -28,7 +28,9 @@ export class MemoryLeadRepository implements LeadRepository {
   }
 
   async insert(lead: NewLead): Promise<Lead> {
-    if (await this.findOpenByPhone(lead.phone)) throw new OpenLeadExistsError();
+    // Check-and-insert with no await in between, so it is atomic like the DB unique index.
+    const clash = [...this.leads.values()].some((l) => l.phone === lead.phone && !isClosed(l.status));
+    if (clash) throw new OpenLeadExistsError();
     const ts = this.now();
     const row: Lead = { id: randomUUID(), ...lead, status: 'new', created_at: ts, updated_at: ts };
     this.leads.set(row.id, row);

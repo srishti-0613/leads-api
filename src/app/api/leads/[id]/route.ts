@@ -2,8 +2,6 @@ import { handler, json, readJsonObject } from '@/lib/http';
 import { getLeadService } from '@/lib/leads';
 import { parseOrThrow, updateLeadSchema } from '@/lib/validation';
 
-export const dynamic = 'force-dynamic';
-
 type Context = { params: Promise<{ id: string }> };
 
 /** GET /api/leads/:id : the lead plus its notes timeline. */
