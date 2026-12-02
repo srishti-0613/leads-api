@@ -120,3 +120,9 @@ alter table public.lead_notes enable row level security;
 
 revoke all on public.leads      from anon, authenticated;
 revoke all on public.lead_notes from anon, authenticated;
+
+-- The API's server-only key (service_role) needs full access. Granted explicitly so this
+-- works even on projects created with "automatically expose new tables" turned off.
+grant usage on schema public to service_role;
+grant all on public.leads      to service_role;
+grant all on public.lead_notes to service_role;
